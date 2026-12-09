@@ -443,11 +443,14 @@ module cell_core(unit_size=[1, 1]) {
 
 /**
  * @Summary Which sides of a cell get a ClickGroove latch (by direction)
+ * @Details No latch on the female side of an edge puzzle connector. Without a base (no magnets, no
+ *          solid_base), no latch on the male side either: the relief gap would run behind the connector
+ *          from the bed to the top, and the connector would hang on the thin wall in front of the gap.
  * @param connector Is there a connector right next to this cell? (by direction)
  * @param bottom_chamfer_takes How much of this cell a bottom chamfer will eat up (by direction)
  */
 function clickgroove_sides(connector, bottom_chamfer_takes) = [for (direction = [0:3])
-    bottom_chamfer_takes[direction] < clickgroove_wall_strength && !(connector_edge_puzzle && connector[direction] && !_edge_puzzle_direction_male[direction])];
+    bottom_chamfer_takes[direction] < clickgroove_wall_strength && !(connector_edge_puzzle && connector[direction] && (!_edge_puzzle_direction_male[direction] || _extra_height == 0))];
 
 /**
  * @Summary The material around one ClickGroove latch that hollow mode keeps solid, in the each_cell_side frame
