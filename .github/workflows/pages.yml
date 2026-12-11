@@ -39,7 +39,7 @@ jobs:
           just paths
 
       - name: Generate site
-        uses: yawkat/web-openscad-editor@61b9d58e561f231e2af72bb4e41a45d16ba87e64 # main
+        uses: yawkat/web-openscad-editor@8358b4bc7a89e671f7bcf486789ebfc0a54f25ce # main
         with:
           config: editor.toml
           output: out
